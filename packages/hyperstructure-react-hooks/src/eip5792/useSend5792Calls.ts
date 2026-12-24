@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Address, Hash, isAddress, WalletCallReceipt } from 'viem'
+import { Address, Hash, isAddress, numberToHex, WalletCallReceipt } from 'viem'
 import { useAccount, useSendCalls, useWaitForCallsStatus } from 'wagmi'
 
 /**
@@ -54,7 +54,7 @@ export const useSend5792Calls = (
             account: userAddress,
             calls,
             capabilities: !!options?.paymasterService
-              ? { paymasterService: { [chainId]: options.paymasterService } }
+              ? { paymasterService: { [numberToHex(chainId)]: options.paymasterService } as any }
               : undefined
           })
       : undefined
