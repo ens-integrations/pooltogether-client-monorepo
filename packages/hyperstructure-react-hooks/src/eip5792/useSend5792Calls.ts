@@ -54,7 +54,7 @@ export const useSend5792Calls = (
             account: userAddress,
             calls,
             capabilities: !!options?.paymasterService
-              ? { paymasterService: { [chainId]: options.paymasterService } }
+              ? { paymasterService: { [chainId]: options.paymasterService } as any }
               : undefined
           })
       : undefined
